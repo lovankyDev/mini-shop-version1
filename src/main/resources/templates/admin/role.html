@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" layout:decorate="admin/templates" xmlns:layout="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{role.text.title}"></title>
+</head>
+<body>
+    <div layout:fragment="content">
+
+      <h2 th:text="#{role.text.role-list}"></h2>
+      <hr>
+        <table>
+            <tr>
+                <th th:text="#{role.option.name}"></th>
+                <th th:text="#{role.option.permission}"></th>
+                <th th:text="#{role.option}"></th>
+            </tr>
+            <tr th:each=" r : ${roles}">
+                <td th:text="${r.name}"></td>
+                <td th:each="p : ${r.permissions}">
+                    <h5 th:text="${p.name}"></h5>
+                </td>
+                <td>
+                    <a th:href="@{/admin/role/delete} + '?name=' + ${r.name}" th:text="#{role.option.delete}"></a>
+                </td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <form th:action="@{/admin/role/add-role}" th:object="${role}" method="post">
+            <input th:field="*{name}">
+            <ul>
+                <li th:each="pms : ${permissions}">
+                    <label>
+                        <input type="checkbox" th:field="*{permissions}" th:value="${pms}"><span th:text="${pms}"></span>
+                    </label>
+                </li>
+            </ul>
+            <input type="submit" value="ADD">
+        </form>
+    </div>
+</body>
+</html>

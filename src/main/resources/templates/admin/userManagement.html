@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" layout:decorate="admin/templates" xmlns:layout="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{role.text.title}"></title>
+</head>
+<body>
+o<div layout:fragment="content">
+
+    <h2 th:text="#{user.manage.user-list}"></h2>
+
+    <table>
+        <tr>
+            <th th:text="#{user.attribute.avatar}"></th>
+            <th th:text="#{user.attribute.id}"></th>
+            <th th:text="#{user.attribute.view-name}"></th>
+            <th th:text="#{user.attribute.date}"></th>
+            <th th:text="#{user.attribute.email}"></th>
+            <th th:text="#{role.option.permission}"></th>
+            <th th:text="#{role.option}"></th>
+        </tr>
+        <tr th:each="user : ${users}">
+            <td th:if="${user.image != null}" ><img style="width: 50px;" th:src="@{'/userImg/' + ${user.image.url}}" alt="avatar"></td>
+            <td th:text="${user.id}"></td>
+            <td th:text="${user.viewName}"></td>
+            <td th:text="${user.dob}"></td>
+            <td>
+                <div th:each="e : ${user.emails}">
+                    <h5 th:text="${e.email}"></h5>
+                </div>
+            </td> <td>
+                <div th:each="r : ${user.roles}">
+                    <h5 th:text="${r.name}"></h5>
+                </div>
+            </td>
+            <td>
+                <a th:href="@{'/admin/delete?id='+${user.id}}" th:text="#{user.option.delete}"></a>
+            </td>
+        </tr>
+    </table>
+
+</div>
+</body>
+</html>

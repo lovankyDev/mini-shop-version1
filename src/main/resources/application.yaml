@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=mini_shop_version1;encrypt=true;trustServerCertificate=true;
+    username: sa
+    password: Lovankydev6408+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        show-sql: true
+  messages:
+    basename: msg/message
+server:
+  servlet:
+    context-path: /shop
+  port: 8080
+
+
+location:
+  image:
+    user: D:/upload/MiniShopProject/image/user/
+    default: default.webp
+
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG

@@ -1,0 +1,10 @@
+<div th:fragment="menu">
+    <a href="" th:text="#{menu.title.home}"></a>
+    <a href="" th:text="#{menu.title.shop}"></a>
+    <a th:href="@{/admin/role}" th:text="#{menu.title.role}"></a>
+    <a th:href="@{/admin/permission}" th:text="#{menu.title.permission}"></a>
+    <a th:href="@{/admin/users}" th:text="#{menu.title.user}"></a>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" th:text="#{menu.title.logout}"></button>
+    </form>
+</div>

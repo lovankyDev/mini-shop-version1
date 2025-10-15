@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html layout:decorate="admin/templates" lang="en" xmlns:th="http://www.w3.org/1999/xhtml" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="#{permission.add.title}"></title>
+</head>
+<body>
+  <div layout:fragment="content">
+
+    <h2 th:text="#{permission.text.permission-list}"></h2>
+    <hr>
+    <table>
+      <tr>
+        <th th:text="#{permission.option.name}"></th>
+        <th th:text="#{permission.option.description}"></th>
+        <th th:text="#{permission.option}"></th>
+      </tr>
+      <tr th:each="p : ${permissions}">
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.description}"></td>
+        <td>
+          <a th:href="@{/admin/permission/delete} + '?name=' + ${p.name}" th:text="#{permission.option.delete}"></a>
+        </td>
+      </tr>
+    </table>
+
+    <form th:action="@{/admin/add-permission}" method="post" th:object="${permission}">
+      <input th:field="*{name}">
+      <input th:field="*{description}">
+      <input type="submit" value="Add">
+    </form>
+  </div>
+</body>
+</html>
