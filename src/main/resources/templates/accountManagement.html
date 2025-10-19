@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" layout:decorate="templates" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang cá nhân</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div>
+            <img th:src="@{'/userImg/'+ ${user.image.url}}" alt="avatar">
+            <a th:href="@{'/update-avatar'}" th:text="#{user.manage.avatar.update}"></a>
+            <h3 th:text="${user.viewName}"></h3>
+            <ul th:each="e : ${user.emails}">
+                <li th:text="${e.email}"></li>
+            </ul>
+            <a th:href="@{/}" th:text="#{user.attribute.email.add}"></a>
+            <a th:href="@{/}" th:text="#{user.manage.update}"></a>
+            <a th:href="@{'/update-password'}" th:text="#{user.manage.password.update}"></a>
+        </div>
+    </div>
+</body>
+</html>

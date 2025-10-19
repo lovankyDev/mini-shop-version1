@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" layout:decorate="templates" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang cá nhân</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div>
+            <table>
+                <tr>
+                    <th th:text="#{user.attribute.email}"></th>
+                    <th th:text="#{user.attribute.email.status}"></th>
+                    <th th:text="#{user.manage.option}"></th>
+                </tr>
+                <tr th:each="email : ${emails}">
+                    <td th:text="${email.email}"></td>
+                    <td th:text="${email.status.name}"></td>
+                    <td>
+                        <a href="" th:value="#{user.option.delete}"></a>
+                    </td>
+
+                </tr>
+            </table>
+            <hr>
+            <form th:action="@{'/update-email'}" method="post" th:object="${request}">
+                <input type="hidden" th:field="*{username}">
+                <p th:text="#{user.attribute.email} + ': '"></p><input type="email" th:field="*{email}">
+                <p th:text="#{password} + ': '"> </p><input type="password" th:field="*{password}">
+                <input value="SAVE" type="submit">
+            </form>
+        </div>
+    </div>
+</body>
+</html>

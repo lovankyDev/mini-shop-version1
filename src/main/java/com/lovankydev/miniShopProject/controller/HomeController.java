@@ -9,6 +9,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -24,13 +25,14 @@ public class HomeController {
 
     UserService userService;
 
+
     @GetMapping
     public String pageWelcome() {
         return "welcome";
     }
 
     @GetMapping("/home")
-    public String home() {
+    public String home(Model model) {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
@@ -38,6 +40,7 @@ public class HomeController {
         if(roles.contains(RoleName.ADMIN.name())){
             return "admin/home";
         }
+        model.addAttribute("username", username);
 
         return "home";
     }

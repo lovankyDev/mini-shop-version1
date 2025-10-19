@@ -1,6 +1,9 @@
 package com.lovankydev.miniShopProject.service.impl;
 
 
+import com.lovankydev.miniShopProject.dto.request.EmailUpdateRequest;
+import com.lovankydev.miniShopProject.dto.request.PasswordUpdateRequest;
+import com.lovankydev.miniShopProject.dto.request.UserAvatarUpdateRequest;
 import com.lovankydev.miniShopProject.dto.request.UserCreationRequest;
 import com.lovankydev.miniShopProject.dto.response.UserResponse;
 import com.lovankydev.miniShopProject.entity.Email;
@@ -25,6 +28,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -117,6 +121,61 @@ public class UserServiceImpl implements UserService {
         });
 
         return roles;
+    }
+
+    @Override
+    public UserResponse getUserResponse(String username) {
+        User user = userRepository.findByUsername(username);
+        return userMapper.toUserResponse(user);
+    }
+
+    @Override
+    public boolean updatePassword(PasswordUpdateRequest request) {
+        if(!request.getConfirmPassword().equals(request.getNewPassword())) return false;
+
+        User user = userRepository.findByUsername(request.getUsername());
+        if(!passwordEncoder.matches(request.getPassword(), user.getPassword())) return false;
+
+        String password = passwordEncoder.encode(request.getNewPassword());
+        user.setPassword(password);
+
+        userRepository.save(user);
+        return true;
+    }
+
+    @Override
+    public boolean updateAvatar(UserAvatarUpdateRequest request) {
+
+        if(request.getFile().isEmpty()) return false;
+        User user = userRepository.findByUsername(request.getUsername());
+
+        if(!passwordEncoder.matches(request.getPassword(), user.getPassword())) return false;
+        Image image = imageService.saveFileIntoStorage(request.getFile());
+        user.setImage(image);
+
+        userRepository.save(user);
+
+        return true;
+    }
+
+    @Override
+    public boolean updateEmails(EmailUpdateRequest request) {
+
+        if(request.getEmail().isEmpty()) return false;
+
+        User user = userRepository.findByUsername(request.getUsername());
+
+        if(!passwordEncoder.matches(request.getPassword(), user.getPassword()))return false;
+
+        Email email = Email.builder()
+                .email(request.getEmail())
+                .status(EmailStatus.ACTIVE)
+                .user(user)
+                .build();
+
+        user.getEmails().add(email);
+        userRepository.save(user);
+        return true;
     }
 
 }
